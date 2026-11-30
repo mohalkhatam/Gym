@@ -18,4 +18,12 @@
     </PackageReference>
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="wwwroot\js\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\GymFrontendTemplate\assets\js\site.js" Link="wwwroot\js\site.js" />
+  </ItemGroup>
+
 </Project>
