@@ -5,9 +5,9 @@ namespace Gym.Context
 {
     public class GymDbContext : DbContext
     {
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        public GymDbContext(DbContextOptions<GymDbContext> options) : base(options)
         {
-            optionsBuilder.UseSqlServer("Server=(localdb)\\MSSQLLocalDB;Database=Gym;Trusted_Connection=True;TrustServerCertificate=true;");
+
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
