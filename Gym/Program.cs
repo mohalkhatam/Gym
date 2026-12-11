@@ -1,6 +1,8 @@
 using Gym.Classes;
 using Gym.Context;
 using Gym.Repositories.Interfaces;
+using Gym.Services.Classes;
+using Gym.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace Gym
@@ -19,7 +21,9 @@ namespace Gym
             });
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
             builder.Services.AddScoped<IMemberShipRepository, MemberShipRepository>();
-
+            builder.Services.AddScoped<IPlanService,PlanService>();
+            builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+            builder.Services.AddScoped<IMemberService,MemberService>();
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
