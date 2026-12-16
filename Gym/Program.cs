@@ -1,5 +1,6 @@
 using Gym.Classes;
 using Gym.Context;
+using Gym.Profiles;
 using Gym.Repositories.Interfaces;
 using Gym.Services.Classes;
 using Gym.Services.Interfaces;
@@ -24,6 +25,11 @@ namespace Gym
             builder.Services.AddScoped<IPlanService,PlanService>();
             builder.Services.AddScoped<IMemberRepository, MemberRepository>();
             builder.Services.AddScoped<IMemberService,MemberService>();
+            builder.Services.AddAutoMapper(o =>
+            {
+                o.AddProfile(new MappingProfile());
+            }
+            );
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.

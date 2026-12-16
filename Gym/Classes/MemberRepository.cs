@@ -22,5 +22,20 @@ namespace Gym.Classes
         {
             return await dbContext.Member.FindAsync(id, ct);
         }
+
+        public async Task AddAsync(Member member, CancellationToken ct = default)
+        {
+            await dbContext.Member.AddAsync(member, ct);
+        }
+
+        public void Delete(Member member)
+        {
+            dbContext.Member.Remove(member);
+        }
+
+        public Task<int> SaveChangesAsync(CancellationToken ct = default)
+        {
+            return dbContext.SaveChangesAsync(ct);
+        }
     }
 }

@@ -1,0 +1,19 @@
+﻿using AutoMapper;
+using Gym.Entities;
+using Gym.ViewModel.Member;
+
+namespace Gym.Profiles
+{
+    public class MappingProfile : Profile
+    {
+        public MappingProfile() {
+            MemberMapping();
+        }
+
+        private void MemberMapping()
+        {
+            CreateMap<Member, MemberViewModel>()
+                .ForMember(D => D.Gender,opt => opt.MapFrom(S => S.Gender.ToString()));
+        }
+    }
+}
