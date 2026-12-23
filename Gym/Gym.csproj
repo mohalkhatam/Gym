@@ -24,6 +24,13 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Update="SeedingData\Plans.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
     <None Include="..\..\GymFrontendTemplate\assets\js\site.js" Link="wwwroot\js\site.js" />
   </ItemGroup>
 

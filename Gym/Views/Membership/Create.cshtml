@@ -1,0 +1,58 @@
+@model MembershipCreateViewModel
+
+<div class="page-head">
+    <div>
+        <h1 class="page-title">New membership</h1>
+        <p class="page-sub">Subscribe a member to an active gym plan.</p>
+    </div>
+</div>
+
+<form asp-action="Create" method="post" class="card-r form-card">
+    <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+    <div class="form-grid">
+        <div class="form-field">
+            <label asp-for="MemberId">Member</label>
+            <select asp-for="MemberId" asp-items="Model.Members" class="form-control">
+                <option value="0">Select a member</option>
+            </select>
+            <span asp-validation-for="MemberId" class="field-validation-error"></span>
+        </div>
+
+        <div class="form-field">
+            <label asp-for="PlanId">Plan</label>
+            <select asp-for="PlanId" asp-items="Model.Plans" class="form-control">
+                <option value="0">Select an active plan</option>
+            </select>
+            <span asp-validation-for="PlanId" class="field-validation-error"></span>
+        </div>
+
+        <div class="form-field">
+            <label asp-for="StartDate">Start date</label>
+            <input asp-for="StartDate" class="form-control" />
+            <span asp-validation-for="StartDate" class="field-validation-error"></span>
+        </div>
+
+        <div class="form-field">
+            <label asp-for="EndDate">End date</label>
+            <input asp-for="EndDate" class="form-control" />
+            <span asp-validation-for="EndDate" class="field-validation-error"></span>
+        </div>
+    </div>
+
+    <div class="callout" style="margin-top:18px">
+        <i class="bi bi-info-circle"></i>
+        <div>A member cannot have overlapping memberships. Memberships must be between 1 and 365 days.</div>
+    </div>
+
+    <div class="form-actions">
+        <a class="btn-r btn-ghost-r" asp-action="Index">Cancel</a>
+        <button type="submit" class="btn-r btn-primary-r">
+            <i class="bi bi-card-checklist"></i> Create membership
+        </button>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

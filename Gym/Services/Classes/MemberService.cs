@@ -9,10 +9,10 @@ namespace Gym.Services.Classes
 {
     public class MemberService : IMemberService
     {
-        private readonly IMemberRepository memberRepo;
+        private readonly IGenericRepository<Member> memberRepo;
         private readonly IMapper mapper;
 
-        public MemberService(IMemberRepository memberRepo,IMapper mapper)
+        public MemberService(IGenericRepository<Member> memberRepo, IMapper mapper)
         {
             this.memberRepo = memberRepo;
             this.mapper = mapper;
@@ -26,7 +26,7 @@ namespace Gym.Services.Classes
 
         public async Task<MemberDetailsViewModel?> GetMemberDetailsAsync(int id, CancellationToken ct = default)
         {
-            var member = await memberRepo.GetAsyncById(id, ct);
+            var member = await memberRepo.GetByIdAsync(id, ct);
             if (member is null) return null;
             var merberVM = new MemberDetailsViewModel()
             {
@@ -43,11 +43,12 @@ namespace Gym.Services.Classes
 
         public async Task<MemberFormViewModel?> GetMemberForEditAsync(int id, CancellationToken ct = default)
         {
-            var member = await memberRepo.GetAsyncById(id, ct);
+            var member = await memberRepo.GetByIdAsync(id, ct);
             if (member is null) return null;
 
             return new MemberFormViewModel
             {
+                Id = member.Id,
                 Name = member.Name,
                 Email = member.Email,
                 Phone = member.Phone,
@@ -68,7 +69,7 @@ namespace Gym.Services.Classes
 
         public async Task<bool> UpdateMemberAsync(int id, MemberFormViewModel model, CancellationToken ct = default)
         {
-            var member = await memberRepo.GetAsyncById(id, ct);
+            var member = await memberRepo.GetByIdAsync(id, ct);
             if (member is null) return false;
 
             member.Name = model.Name;
@@ -89,10 +90,10 @@ namespace Gym.Services.Classes
 
         public async Task<bool> DeleteMemberAsync(int id, CancellationToken ct = default)
         {
-            var member = await memberRepo.GetAsyncById(id, ct);
+            var member = await memberRepo.GetByIdAsync(id, ct);
             if (member is null) return false;
 
-            memberRepo.Delete(member);
+            memberRepo.Remove(member);
             return await memberRepo.SaveChangesAsync(ct) > 0;
         }
 

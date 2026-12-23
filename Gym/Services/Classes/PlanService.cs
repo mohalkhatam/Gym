@@ -8,17 +8,19 @@ namespace Gym.Services.Classes
 {
     public class PlanService : IPlanService
     {
-        private readonly IPlanRepository planRepo;
-        private readonly IMemberShipRepository memberRepo;
+        private readonly IGenericRepository<Plan> planRepo;
+        private readonly IGenericRepository<MemberShip> memberRepo;
 
-        public PlanService(IPlanRepository planRepo,IMemberShipRepository memberRepo)
+        public PlanService(
+            IGenericRepository<Plan> planRepo,
+            IGenericRepository<MemberShip> memberRepo)
         {
             this.planRepo = planRepo;
             this.memberRepo = memberRepo;
         }
         public async Task<IEnumerable<PlanViewModel>> GetAllPlanAsync(CancellationToken ct)
         {
-            var plans = await planRepo.GetAllAsync();
+            var plans = await planRepo.GetAllAsync(ct);
             var planVM = plans.Select(P => new PlanViewModel
             {
                 Id = P.Id,
@@ -61,7 +63,7 @@ namespace Gym.Services.Classes
             planDB.Description = plan.Description;
             planDB.DurationDays = plan.DurationDays;
             planDB.UpdatedAt = DateTime.Now;
-            var result = await planRepo.UpdateAsync(ct);
+            var result = await planRepo.SaveChangesAsync(ct);
             if (result > 0) return true;
             return false;
         }
@@ -73,7 +75,7 @@ namespace Gym.Services.Classes
             if (HasMemberShip) return false;
             plan.IsActive = !plan.IsActive;
             plan.UpdatedAt = DateTime.Now;
-            return await planRepo.UpdateAsync(ct) > 0;
+            return await planRepo.SaveChangesAsync(ct) > 0;
         }
     }
 
