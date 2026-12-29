@@ -49,6 +49,36 @@ public class MembershipService : IMembershipService
             .ToList();
     }
 
+    public async Task<bool> CancelMembershipAsync(int id, CancellationToken cancellationToken = default)
+    {
+        var membership = await membershipRepository.GetByIdAsync(id, cancellationToken);
+        if (membership is null || membership.IsCancelled || membership.EndDate <= DateTime.UtcNow)
+            return false;
+
+        membership.IsCancelled = true;
+        membership.UpdatedAt = DateTime.UtcNow;
+        return await membershipRepository.SaveChangesAsync(cancellationToken) > 0;
+    }
+
+    public async Task<MembershipAnalyticsViewModel> GetAnalyticsAsync(CancellationToken cancellationToken = default)
+    {
+        var memberships = await membershipRepository.GetAllAsync(cancellationToken);
+        var now = DateTime.UtcNow;
+        var active = memberships.Count(x => !x.IsCancelled && x.StartDate <= now && x.EndDate > now);
+        var upcoming = memberships.Count(x => !x.IsCancelled && x.StartDate > now);
+        var expired = memberships.Count(x => !x.IsCancelled && x.EndDate <= now);
+        var cancelled = memberships.Count(x => x.IsCancelled);
+        return new MembershipAnalyticsViewModel
+        {
+            Total = memberships.Count,
+            Active = active,
+            Upcoming = upcoming,
+            Expired = expired,
+            Cancelled = cancelled,
+            Inactive = memberships.Count - active
+        };
+    }
+
     public async Task<MembershipCreateViewModel> GetCreateModelAsync(
         int? memberId = null,
         CancellationToken cancellationToken = default)

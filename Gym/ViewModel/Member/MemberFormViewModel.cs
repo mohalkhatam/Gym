@@ -31,5 +31,6 @@ namespace Gym.ViewModel.Member
 
         [Range(1, int.MaxValue)]
         public int BuildingNumber { get; set; }
+    public IFormFile? Photo { get; set; }
     }
 }

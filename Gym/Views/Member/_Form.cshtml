@@ -9,6 +9,7 @@
             <input asp-for="Name" class="input-r" />
             <span asp-validation-for="Name" class="text text-danger"></span>
         </div>
+<div class="form-field"><label asp-for="Photo">Photo</label><input asp-for="Photo" type="file" accept=".jpg,.jpeg,.png,.webp" class="form-control" /><small>JPG, PNG or WebP, maximum 5 MB.</small></div>
         <div class="field">
             <label asp-for="Email"></label>
             <input asp-for="Email" type="email" class="input-r" />

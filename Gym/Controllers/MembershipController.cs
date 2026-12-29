@@ -14,6 +14,20 @@ public class MembershipController : Controller
         this.membershipService = membershipService;
     }
 
+    public async Task<IActionResult> Analytics(CancellationToken cancellationToken = default)
+        => View(await membershipService.GetAnalyticsAsync(cancellationToken));
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Cancel(int id, CancellationToken cancellationToken = default)
+    {
+        var success = await membershipService.CancelMembershipAsync(id, cancellationToken);
+        TempData[success ? "SuccessMessage" : "ErrorMessage"] = success
+            ? "Membership cancelled successfully."
+            : "Membership could not be cancelled.";
+        return RedirectToAction(nameof(Index));
+    }
+
     public async Task<IActionResult> Index(CancellationToken cancellationToken = default)
     {
         var model = await membershipService.GetAllMembershipsAsync(cancellationToken);

@@ -1,0 +1,10 @@
+@model LoginViewModel
+<div class="card-r form-card" style="max-width:480px;margin:40px auto">
+<h1 class="page-title">Login</h1><p class="page-sub">Sign in to Gym Management.</p>
+<form asp-action="Login" method="post"><input asp-for="ReturnUrl" type="hidden"/><div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+<label asp-for="Email"></label><input asp-for="Email" class="form-control"/><span asp-validation-for="Email"></span>
+<label asp-for="Password"></label><input asp-for="Password" class="form-control"/><span asp-validation-for="Password"></span>
+<label><input asp-for="RememberMe"/> Remember me</label><button class="btn-r btn-primary-r" type="submit">Login</button></form>
+<a asp-action="ExternalLogin" asp-route-provider="Google" class="btn-r btn-outline-r">Continue with Google</a>
+<p><a asp-action="ForgotPassword">Forgot password?</a></p></div>
+@section Scripts { <partial name="_ValidationScriptsPartial"/> }

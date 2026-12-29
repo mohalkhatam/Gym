@@ -12,6 +12,22 @@ namespace Gym.Controllers
         {
             this.memberService = memberService;
         }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeletePhoto(int id, CancellationToken ct = default)
+        {
+            var success = await memberService.DeletePhotoAsync(id, ct);
+            TempData[success ? "SuccessMessage" : "ErrorMessage"] = success ? "Photo deleted." : "Photo not found.";
+            return RedirectToAction(nameof(Details), new { id });
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Photo(int id, CancellationToken ct = default)
+        {
+            var photo = await memberService.GetPhotoAsync(id, ct);
+            return photo is null ? NotFound() : Redirect(photo);
+        }
         public async Task<IActionResult> Index(CancellationToken ct = default)
         {
             var result = await memberService.GetAllMemberAsync(ct);

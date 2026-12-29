@@ -6,6 +6,7 @@
         <p class="page-sub">See which members are subscribed to each plan.</p>
     </div>
     <div class="page-actions">
+        <a class="btn-r btn-outline-r" asp-action="Analytics"><i class="bi bi-pie-chart"></i> Analytics</a>
         <a class="btn-r btn-outline-r" asp-controller="Member" asp-action="Index">
             <i class="bi bi-people"></i> Members
         </a>
@@ -39,6 +40,7 @@
                         <th>Starts</th>
                         <th>Ends</th>
                         <th>Status</th>
+                        <th></th>
                     </tr>
                 </thead>
                 <tbody id="memberships-body">
@@ -69,6 +71,15 @@
                             <td>@membership.StartDate.ToString("MMM d, yyyy")</td>
                             <td>@membership.EndDate.ToString("MMM d, yyyy")</td>
                             <td><span class="badge-r @statusClass">@membership.Status</span></td>
+                            <td>
+                                @if (membership.CanCancel)
+                                {
+                                    <form asp-action="Cancel" asp-route-id="@membership.Id" method="post">
+                                        @Html.AntiForgeryToken()
+                                        <button class="btn-r btn-soft-danger" type="submit">Cancel</button>
+                                    </form>
+                                }
+                            </td>
                         </tr>
                     }
                 </tbody>

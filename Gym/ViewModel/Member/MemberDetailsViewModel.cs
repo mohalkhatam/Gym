@@ -8,5 +8,6 @@
         public string? MembershipStatus { set; get; }
         public string? MemberShipStartDate { set; get; }
         public string? MemberShipEndDate { set; get; }
+        public string? PhotoUrl { get; set; }
     }
 }

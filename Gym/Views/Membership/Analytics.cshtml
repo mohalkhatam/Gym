@@ -1,0 +1,15 @@
+@model MembershipAnalyticsViewModel
+
+<div class="page-head"><div><h1 class="page-title">Membership analytics</h1><p class="page-sub">Current membership activity at a glance.</p></div><a class="btn-r btn-outline-r" asp-action="Index">Back to memberships</a></div>
+<div class="card-r" style="max-width:620px;margin:auto"><canvas id="membershipChart" aria-label="Membership status chart"></canvas></div>
+<div class="info-grid" style="margin-top:18px">
+    <div class="info-item"><div class="info-label">Total</div><div class="info-value">@Model.Total</div></div>
+    <div class="info-item"><div class="info-label">Active</div><div class="info-value">@Model.Active (@Model.ActivePercentage.ToString("0.0")%)</div></div>
+    <div class="info-item"><div class="info-label">Inactive</div><div class="info-value">@Model.Inactive (@Model.InactivePercentage.ToString("0.0")%)</div></div>
+</div>
+@section Scripts {
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+new Chart(document.getElementById('membershipChart'), { type: 'pie', data: { labels: ['Active','Upcoming','Expired','Cancelled'], datasets: [{ data: [@Model.Active,@Model.Upcoming,@Model.Expired,@Model.Cancelled], backgroundColor: ['#198754','#0d6efd','#6c757d','#dc3545'] }] }, options: { plugins: { legend: { position: 'bottom' } } } });
+</script>
+}

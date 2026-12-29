@@ -29,19 +29,28 @@ public static class GymSeedingPlan
             return;
         }
 
-        var planIds = plans
-            .Where(plan => plan.Id > 0)
-            .Select(plan => plan.Id)
+        // Plan.Id is an SQL Server IDENTITY column. Seed records must not be
+        // inserted with explicit IDs, so use the natural key (Name) to make
+        // this operation idempotent.
+        var planNames = plans
+            .Where(plan => !string.IsNullOrWhiteSpace(plan.Name))
+            .Select(plan => plan.Name)
             .Distinct()
             .ToArray();
 
-        var existingPlanIds = await dbContext.Plan
-            .Where(plan => planIds.Contains(plan.Id))
-            .Select(plan => plan.Id)
+        var existingPlanNames = await dbContext.Plan
+            .Where(plan => planNames.Contains(plan.Name))
+            .Select(plan => plan.Name)
             .ToHashSetAsync(cancellationToken);
 
         var newPlans = plans
-            .Where(plan => plan.Id > 0 && !existingPlanIds.Contains(plan.Id))
+            .Where(plan => !string.IsNullOrWhiteSpace(plan.Name)
+                && !existingPlanNames.Contains(plan.Name))
+            .Select(plan =>
+            {
+                plan.Id = 0;
+                return plan;
+            })
             .ToList();
 
         if (newPlans.Count == 0)

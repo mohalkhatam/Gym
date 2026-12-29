@@ -10,9 +10,10 @@ namespace Gym.Entities
         public int PlanId { get; set; }
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
+        public bool IsCancelled { get; set; }
 
         [NotMapped]
-        public string status => StartDate > DateTime.Now ? "Upcoming"
+        public string status => IsCancelled ? "Cancelled" : StartDate > DateTime.Now ? "Upcoming"
                                 : EndDate > DateTime.Now ? "Active"
                                 : "Expired";
     }

@@ -7,6 +7,8 @@ using Gym.SeedingData;
 using Gym.Services.Classes;
 using Gym.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using Gym.Auth;
+using Microsoft.AspNetCore.Identity;
 
 namespace Gym
 {
@@ -18,9 +20,29 @@ namespace Gym
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+            builder.Services.Configure<SmtpOptions>(builder.Configuration.GetSection("Smtp"));
+            builder.Services.AddScoped<IEmailSender, SmtpEmailSender>();
             builder.Services.AddDbContext<GymDbContext>(options =>
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+            });
+            builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
+            {
+                options.User.RequireUniqueEmail = true;
+                options.SignIn.RequireConfirmedAccount = false;
+                options.Password.RequiredLength = 8;
+            })
+            .AddEntityFrameworkStores<GymDbContext>()
+            .AddDefaultTokenProviders();
+            builder.Services.ConfigureApplicationCookie(options =>
+            {
+                options.LoginPath = "/Account/Login";
+                options.AccessDeniedPath = "/Account/AccessDenied";
+            });
+            builder.Services.AddAuthentication().AddGoogle(options =>
+            {
+                options.ClientId = builder.Configuration["Authentication:Google:ClientId"] ?? string.Empty;
+                options.ClientSecret = builder.Configuration["Authentication:Google:ClientSecret"] ?? string.Empty;
             });
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
             builder.Services.AddScoped<IMemberShipRepository, MemberShipRepository>();
@@ -53,6 +75,7 @@ namespace Gym
 
             app.UseHttpsRedirection();
             app.UseRouting();
+            app.UseAuthentication();
 
             app.UseAuthorization();
 

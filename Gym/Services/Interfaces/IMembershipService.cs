@@ -18,4 +18,7 @@ public interface IMembershipService
     Task<string?> CreateMembershipAsync(
         MembershipCreateViewModel model,
         CancellationToken cancellationToken = default);
+
+    Task<bool> CancelMembershipAsync(int id, CancellationToken cancellationToken = default);
+    Task<MembershipAnalyticsViewModel> GetAnalyticsAsync(CancellationToken cancellationToken = default);
 }

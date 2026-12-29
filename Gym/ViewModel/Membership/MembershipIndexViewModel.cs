@@ -13,4 +13,5 @@ public class MembershipIndexViewModel
     public DateTime StartDate { get; set; }
     public DateTime EndDate { get; set; }
     public string Status { get; set; } = string.Empty;
+    public bool CanCancel => Status == "Active" || Status == "Upcoming";
 }
